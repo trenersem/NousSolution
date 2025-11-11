@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import { Spotlight } from './ui/Spotlight'
 import { TextGenerateEffect } from './ui/TextGenerateEffect'
@@ -8,10 +10,12 @@ import { FlipWords } from './ui/FlipWords'
 import Link from 'next/link'
 import { HoverBorderGradient } from './ui/HoverBorderGradient'
 import { TextHoverEffect } from './ui/TextHoverEffect'
+import Image from 'next/image'
+import { motion } from "motion/react";
 
 const Hero = () => {
 
-const words = ["better", "cute", "beautiful", "modern"];
+const words = ["Fix", "Build", "Improve"];
 
   return (
     <div className='pb-20 pt-36'>
@@ -28,10 +32,9 @@ const words = ["better", "cute", "beautiful", "modern"];
          <div className='flex justify-center relative my-20 z-10'>
             <div className='w-full max-w-[95vw] flex flex-col items-center justify-center'>
                 <h2 className='w-full uppercase tracking-widest text-xs text-left text-gray-600'>
-                   Build
-                    <FlipWords words={words} />
+                    We<FlipWords words={words} />
                     <br/>
-                    websites with 
+                     Your home
                 </h2>
                 <TextGenerateEffect
                     className='w-full text-left text-[40px] md:text-5xl lg:text-6xl'
@@ -41,17 +44,17 @@ const words = ["better", "cute", "beautiful", "modern"];
                 <p
                     className='w-full text-left text-gray-600 mb-4 text-sm md:text-lg lg:text-2xl'
                 >
-                     The best way to grow is to collaborate
+                     Repairs, maintenance, and home improvements — done right, done fast.
                     {/* <PointerHighlight> */}
                         {/* <span>collaborate</span> */}
                     {/* </PointerHighlight> */}
                 </p>
 
                 <div
-                 className='w-full flex justify-enditems-center'
+                 className='w-full flex justify-enditems-center gap-4'
                 >
-                    <Link
-                        href='#about'
+                    {/* <Link
+                        href='/about'
                     >
                         <MagicButton 
                             title='About us'
@@ -59,7 +62,36 @@ const words = ["better", "cute", "beautiful", "modern"];
                             position='righ'
                             className='md:w-auto md:mt-0 w-[150px] mt-0  h-[2.5rem]'
                         />
-                        
+                    </Link> */}
+                    <Link
+                        href='/about'
+                    >
+                        <motion.div
+                            initial={{
+                                opacity: 0,
+                            }}
+                            animate={{
+                                opacity: 1,
+                            }}
+                            transition={{
+                                duration: 0.3,
+                                delay: 1,
+                            }}
+                            className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-4"
+                            >
+                            <button className="w-60 transform rounded-lg bg-black px-6 py-2 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200">
+                                About us
+                            </button>
+                            <button className="w-60 transform rounded-lg border border-gray-300 bg-white px-6 py-2 font-medium text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 dark:border-gray-700 dark:bg-black dark:text-white dark:hover:bg-gray-900">
+                                Contact
+                            </button>
+                         </motion.div>
+                        {/* <MagicButton 
+                            title='Get a Free Quote'
+                            icon={<FaLocationArrow />}
+                            position='righ'
+                            className='md:w-auto md:mt-0 w-[150px] mt-0  h-[2.5rem]'
+                        /> */}
                     </Link>
                 </div>
 
@@ -67,6 +99,17 @@ const words = ["better", "cute", "beautiful", "modern"];
 
          </div>
         
+        <div
+            className='absolute top-[-4.5rem] right-[10%]'
+        >
+            <Image
+                src='/volo-1.png'
+                alt='volo'
+                width={300}
+                height={300}
+                className='rounded-xl'
+            />
+        </div>
 
     </div>
   )

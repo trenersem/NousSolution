@@ -37,7 +37,10 @@ const MagicButton = ({
     </button> 
   ) : (
       <button
-        className="bg-slate-800  md:w-60 md:mt-10 no-underline group cursor-pointer relative shadow-2xl shadow-zinc-900 rounded-lg p-px text-xs font-semibold leading-6  text-white inline-block"
+        className={cn(
+            "bg-slate-800  md:w-60 md:mt-10 no-underline group cursor-pointer relative shadow-2xl shadow-zinc-900 rounded-lg p-px text-xs font-semibold leading-6  text-white inline-block",
+            className,
+        )}
         onClick={handleClick}
     >
         <span className="absolute inset-0 overflow-hidden rounded-lg">

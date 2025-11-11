@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { MobileNav, MobileNavHeader, MobileNavMenu, MobileNavToggle, Navbar, NavbarButton, NavBody, NavItems } from "./ui"
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import Logo from "../logo";
 import MagicButton from "../MagicButton";
 import CustomModal from "@/components/ui/customModal";
@@ -49,7 +48,7 @@ export  const NavBar = ({
                 {theme === 'dark' ? '🌞' : '🌙'}
             </NavbarButton> */}
             
-            <CustomModal buttomText='Contact us'>
+            <CustomModal buttomText='Contact us' buttomClassName="md:w-auto md:mt-0 w-[150px] mt-0  h-[2.5rem]">
                Whats going on&
             </CustomModal>
           </div>
@@ -82,11 +81,9 @@ export  const NavBar = ({
             ))}
             <div className="flex w-full flex-col gap-4">
               
-              <MagicButton
-                  title='Contact us'
-                  position='righ'
-                  className='md:w-auto md:mt-0 w-[150px] mt-0  h-[2.5rem]'
-              />
+             <CustomModal buttomText='Contact us' buttomClassName='w-full px-0'>
+               Whats going on&
+             </CustomModal>
               <MagicButton
                 handleClick={() => setIsMobileMenuOpen(false)}
                 position='righ'

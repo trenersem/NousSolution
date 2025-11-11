@@ -1,13 +1,16 @@
 import React, { ReactNode } from 'react'
 import { Modal, ModalBody, ModalContent, ModalFooter, ModalTrigger } from '../AnimatedModal';
 import MagicButton from '../MagicButton';
+import { cn } from '@/utils/cn';
 
 const CustomModal = ({
     buttomText,
     children,
+    buttomClassName,
 }: {
     children: ReactNode,
-    buttomText?: string 
+    buttomText?: string,
+    buttomClassName?: string,
 }) => {
   return (
     <Modal>
@@ -15,7 +18,9 @@ const CustomModal = ({
             <MagicButton
                 title={buttomText ? buttomText : 'Modal'}
                 position='righ'
-                className='md:w-auto md:mt-0 w-[150px] mt-0  h-[2.5rem]'
+                className={cn(
+                  buttomClassName
+                )}
             />
           {/* <span className="group-hover/modal-btn:translate-x-40 text-center transition duration-500">
             Book your flight

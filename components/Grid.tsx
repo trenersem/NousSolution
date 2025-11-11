@@ -5,7 +5,12 @@ import { gridItems } from '@/data'
 const Grid = () => {
   return (
     <section id='about' className='py-20'>
-        <BentoGrid>
+      <h1 className="heading">
+        My <span className="text-purple">approach</span>
+      </h1>
+        <BentoGrid
+            className='py-10 [scrollbar-width:none] md:py-20'
+        >
             {gridItems.map(({
                 id,
                 title,

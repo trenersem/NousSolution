@@ -1,5 +1,5 @@
 import { TextHoverEffect } from '@/components/ui/TextHoverEffect';
-import { Timeline } from '@/components/ui/TimeLine';
+import { Timeline } from '@/app/about/components/TimeLine';
 import React from 'react'
 
 
@@ -11,12 +11,32 @@ const Page = () => {
        <Timeline
         data={data}
         title={<TextHoverEffect text='Nous Solutions.' />}
-        subtitle='Built and launched Aceternity UI and Aceternity UI Pro from scratchBuilt and launched Aceternity UI and Aceternity UI Pro from scratchBuilt and launched Aceternity UI and Aceternity UI Pro from scratch'/>
+        subtitle={
+          <>
+            Every business begins with an idea.
+            And inside every idea — the potential to be understood.
+            <br/>
+            <br/>
+            Nous Solutions is a design & development studio for those who don’t chase noise — but seek clarity, purpose, and visual intelligence.
+            <br/>
+            <br/>
+            We don’t just build websites.
+            We craft digital presence that reflects the soul of a brand, speaks to real people, and moves in rhythm — like a well-composed track.
+            <br/>
+            <br/>
+            For us, aesthetics are not an accessory — they are structure.
+            And function is not a feature — it’s a philosophy.
+            
+          </>
+        }
+       />
     </div>
   )
 }
 
 export default Page;
+
+
 
   const data = [
     {

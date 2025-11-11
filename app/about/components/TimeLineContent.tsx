@@ -1,61 +1,27 @@
-"use client";
+import { MotionValue } from 'motion';
 import {
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
   motion,
 } from "motion/react";
-import React, { ReactNode, useEffect, useRef, useState } from "react";
- 
+import React from 'react'
+
 interface TimelineEntry {
   title: string;
   content: React.ReactNode;
 }
- 
-export const Timeline = ({
-     data,
-     title,
-     subtitle
-    }: {
-        data: TimelineEntry[],
-        title?: ReactNode | string,
-        subtitle?: ReactNode | string,
+const TimeLineContent = ({
+    data,
+    height,
+    heightTransform,
+    opacityTransform,
 
-    }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
- 
-  useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setHeight(rect.height);
-    }
-  }, [ref]);
- 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 10%", "end 90%"],
-  });
- 
-  const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
-  const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
- 
+}: {
+    data: TimelineEntry[],
+    height: number,
+    heightTransform: MotionValue<number>,
+    opacityTransform: MotionValue<number>,
+}) => {
   return (
-    <div
-      className="w-full bg-white dark:bg-neutral-950 font-sans md:px-10"
-      ref={containerRef}
-    >
-      <div className="max-w-7xl mx-auto py-20 px-4 md:px-8 lg:px-10">
-        <h2 className="text-lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl">
-          {title}
-        </h2>
-        <p className="text-neutral-700 dark:text-neutral-300 text-sm md:text-base max-w-sm">
-            {subtitle}
-        </p>
-      </div>
- 
-      <div ref={ref} className="relative max-w-7xl mx-auto pb-20">
+        <div className="relative max-w-7xl mx-auto pb-20">
         {data.map((item, index) => (
           <div
             key={index}
@@ -93,6 +59,7 @@ export const Timeline = ({
           />
         </div>
       </div>
-    </div>
-  );
-};
+  )
+}
+
+export default TimeLineContent
